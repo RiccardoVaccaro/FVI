@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <title>FALCO VI</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#C8341F">
+<meta name="theme-color" content="#C8341F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#9e2614" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Presenze, LU e pernotti del corso FALCO VI">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,7 +21,18 @@
   #app { display: block; width: 100%; height: 100%; border: 0; background: #FBF0EE; }
   #avvio { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 14px; background: #FBF0EE; color: #5b6475; font: 15px Inter, system-ui, -apple-system, sans-serif; transition: opacity .3s; }
-  #avvio img { width: 120px; height: 120px; }
+  #avvio img { width: 132px; height: 132px; animation: volo 1.6s ease-in-out infinite; }
+  @keyframes volo { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.04); } }
+  #avvio .barra { width: 120px; height: 4px; border-radius: 9px; background: #F2C9C0; overflow: hidden; }
+  #avvio .barra i { display: block; width: 40%; height: 100%; background: #C8341F; border-radius: 9px; animation: scorri 1.1s ease-in-out infinite; }
+  @keyframes scorri { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+  @media (prefers-color-scheme: dark) {
+    html, body { background: #9e2614; }
+    #app, #avvio { background: #12151b; }
+    #avvio { color: #a3abb9; }
+    #avvio b { color: #e8ebf1; }
+    #avvio .barra { background: #5b2b23; }
+  }
   #avvio b { font-size: 22px; color: #141a26; letter-spacing: .04em; }
   #avvio.via { opacity: 0; pointer-events: none; }
   #push { display: none; position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 6;
@@ -37,7 +49,7 @@
 <body>
 <iframe id="app" title="FALCO VI" allow="clipboard-write"
   data-src="https://script.google.com/macros/s/AKfycbziDWnx8Rekwzi4KgkcjxNgx0-cVIz3Gn3rUiRtYdrDpbJuPhVd4oiSzpHqXSVy4bMUbg/exec"></iframe>
-<div id="avvio"><img src="icons/icon-192.png" alt=""><b>FALCO VI</b><span>Caricamento…</span></div>
+<div id="avvio"><img src="icons/logo.png" alt=""><b>FALCO VI</b><div class="barra"><i></i></div><span>Caricamento…</span></div>
 <div id="push"><span>Vuoi ricevere promemoria, turni di domani, scambi e file pronti?</span><button id="pushNo">Dopo</button><button id="pushSi">Attiva</button></div>
 <div id="offline">Sei offline: l'app si aggiorna appena torna la connessione.</div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
