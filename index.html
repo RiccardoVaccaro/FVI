@@ -26,13 +26,6 @@
   #avvio .barra { width: 120px; height: 4px; border-radius: 9px; background: #F2C9C0; overflow: hidden; }
   #avvio .barra i { display: block; width: 40%; height: 100%; background: #C8341F; border-radius: 9px; animation: scorri 1.1s ease-in-out infinite; }
   @keyframes scorri { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
-  @media (prefers-color-scheme: dark) {
-    html, body { background: #9e2614; }
-    #app, #avvio { background: #12151b; }
-    #avvio { color: #a3abb9; }
-    #avvio b { color: #e8ebf1; }
-    #avvio .barra { background: #5b2b23; }
-  }
   #avvio b { font-size: 22px; color: #141a26; letter-spacing: .04em; }
   #avvio.via { opacity: 0; pointer-events: none; }
   #push { display: none; position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 6;
@@ -44,6 +37,13 @@
   #pushNo { background: transparent; color: #cfd5df; }
   #offline { display: none; position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #141a26; color: #fff;
     padding: 10px 16px; border-radius: 10px; font: 14px system-ui, sans-serif; z-index: 5; }
+  @media (prefers-color-scheme: dark) {
+    html, body { background: #9e2614; }
+    #app, #avvio { background: #12151b; }
+    #avvio { color: #a3abb9; }
+    #avvio b { color: #e8ebf1; }
+    #avvio .barra { background: #5b2b23; }
+  }
 </style>
 </head>
 <body>
