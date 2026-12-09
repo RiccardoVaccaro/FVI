@@ -144,6 +144,9 @@
     appWin = e.source;
     if (d.falco === 'pronto') {
       invia({falco: 'push-stato', stato: stato()});
+      // Scorciatoie dell'icona (tieni premuto sull'app): ?vai=lu, rispondi, chat, calendario.
+      var dove = (location.search.match(/[?&]vai=([a-z]+)/) || [])[1];
+      if (dove) { invia({falco: 'vai', dove: dove}); try { history.replaceState(null, '', location.pathname); } catch (x) {} }
       if (stato() === 'attive') prendiToken();
       else if (stato() === 'da-attivare') mostraBanner();
     }
